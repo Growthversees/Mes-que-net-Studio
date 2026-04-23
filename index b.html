@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Que Net Studio — Cullera</title>
+<meta name="description" content="Lavadero de coches premium en Cullera, Valencia. Detailing, tapizados, lluvia de estrellas y mucho más.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707;--bg2:#0f0f0f;--bg3:#171717;--bg4:#202020;
+  --gold:#C9A84C;--gl:#E8C97A;--gd:#7a5f20;
+  --w:#F0EDE6;--mu:#5a5a54;--bd:#1e1e1e;--bd2:#2e2e28;
+  --wa:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w);font-family:'DM Sans',sans-serif;font-size:14px;overflow-x:hidden}
+.screen{display:none}.screen.on{display:block}
+
+/* STARS */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:var(--gold);animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s)}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.7;transform:scale(1.4)}}
+
+/* NAV */
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(7,7,7,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd2);padding:0 1.2rem;height:54px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--w);letter-spacing:.02em}
+.nav-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;margin-right:8px;display:inline-block;vertical-align:middle}
+.nav-right{display:flex;gap:8px;align-items:center}
+.nav-btn{background:none;border:1px solid var(--bd2);color:var(--mu);font-family:'DM Sans',sans-serif;font-size:11px;padding:6px 13px;border-radius:20px;cursor:pointer;transition:all .15s}
+.nav-btn:hover{color:var(--gold);border-color:var(--gd)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;position:relative;z-index:1;padding-top:54px}
+.hero-diamond{width:10px;height:10px;background:var(--gold);transform:rotate(45deg);margin:0 auto 1.3rem;box-shadow:0 0 12px rgba(201,168,76,.4)}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,9vw,56px);font-weight:500;color:var(--w);letter-spacing:.04em;line-height:1.05}
+.hero-sub{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:8px}
+.hero-sep{width:55px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.2rem auto}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(14px,4vw,19px);color:var(--mu);font-style:italic}
+.hero-cta{margin-top:2.2rem;display:flex;flex-direction:column;gap:.75rem;align-items:center;width:100%;max-width:300px}
+.hero-hrs{font-size:11px;color:var(--mu);margin-top:1.8rem;line-height:2}
+
+/* BUTTONS */
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#fff;border:none;border-radius:50px;padding:14px 28px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;width:100%;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 24px rgba(37,211,102,.3)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,211,102,.4)}
+.btn-scroll{background:none;border:1px solid var(--bd2);color:var(--mu);border-radius:50px;padding:12px 24px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;width:100%}
+.btn-scroll:hover{border-color:var(--gd);color:var(--gl)}
+.bp{background:var(--gd);color:var(--gl);border:none;border-radius:7px;padding:11px 22px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;width:100%;margin-top:4px}
+.bp:hover{background:var(--gold);color:#1a1100}
+.bs{background:none;color:var(--mu);border:1px solid var(--bd2);border-radius:7px;padding:10px 18px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .15s}
+.bs:hover{color:var(--w);border-color:var(--mu)}
+.bdl{background:var(--gd);color:var(--gl);border:none;border-radius:6px;padding:7px 13px;font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px}
+.bdl:hover{background:var(--gold);color:#1a1100}
+
+/* CATALOG */
+.catalog{max-width:680px;margin:0 auto;padding:2rem 1.2rem 8rem;position:relative;z-index:1}
+.section-block{margin-bottom:2.2rem}
+.sec-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--bd2)}
+.sec-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--gl);letter-spacing:.03em}
+.service-list{display:flex;flex-direction:column;gap:2px}
+.srv{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:7px;transition:background .15s;gap:12px}
+.srv:nth-child(even){background:var(--bg2)}
+.srv:hover{background:var(--bg3)}
+.srv-name{font-size:13px;color:var(--w);flex:1;line-height:1.45}
+.srv-price{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:var(--gold);white-space:nowrap}
+
+/* VEHICLE TABLE */
+.vtable{width:100%;border-collapse:collapse;font-size:12px}
+.vtable th{padding:8px 10px;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);font-weight:400;border-bottom:1px solid var(--bd2);text-align:left}
+.vtable th:nth-child(2),.vtable td:nth-child(2),.vtable th:nth-child(3),.vtable td:nth-child(3){text-align:right}
+.vtable td{padding:10px 10px;border-bottom:1px solid var(--bd);color:var(--w);font-size:12px}
+.vtable tr:last-child td{border-bottom:none}
+.vtable tr:hover td{background:var(--bg3)}
+.vtable td.p{color:var(--gold);font-weight:500;font-family:'Cormorant Garamond',serif;font-size:15px}
+
+/* SUPLEMENTO */
+.suplemento{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.18);border-left:3px solid var(--gold);border-radius:0 7px 7px 0;padding:11px 14px;margin-top:9px;font-size:12px;color:var(--gl);line-height:1.6}
+.suplemento small{color:var(--mu);display:block;margin-top:3px;font-size:11px}
+
+/* NOVEDAD BADGE */
+.nbadge{font-size:10px;color:var(--gold);background:rgba(201,168,76,.1);padding:2px 8px;border-radius:10px;margin-left:6px;border:1px solid rgba(201,168,76,.2)}
+
+/* STARLIGHT */
+.starlight-box{background:linear-gradient(135deg,#050510,#0a0a1a);border:1px solid rgba(201,168,76,.28);border-radius:10px;padding:1.3rem;overflow:hidden}
+.starlight-price{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);white-space:nowrap}
+.starlight-desc{font-size:11px;color:var(--mu);margin-top:5px;font-style:italic}
+
+/* HORARIO */
+.hor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hor-card{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:13px 15px}
+.hor-day{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.hor-time{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--w);line-height:1.35}
+
+/* STICKY WA */
+.sticky-wa{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:300;width:calc(100% - 2rem);max-width:340px}
+.sticky-wa a{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;border-radius:50px;padding:15px 24px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;box-shadow:0 4px 28px rgba(37,211,102,.4);transition:transform .2s,box-shadow .2s}
+.sticky-wa a:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(37,211,102,.5)}
+
+/* FORM */
+.fi{background:var(--bg3);border:1px solid var(--bd2);border-radius:6px;color:var(--w);font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 12px;outline:none;transition:border-color .15s;width:100%}
+.fi:focus{border-color:var(--gd)}
+.fi option{background:#1a1a1a}
+.fl{font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:5px}
+.ff{margin-bottom:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:400;align-items:center;justify-content:center;padding:1rem}
+.modal-ov.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;padding:1.6rem;width:100%;max-width:420px;max-height:92vh;overflow-y:auto}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--gl);margin-bottom:.4rem}
+.modal-sub{font-size:12px;color:var(--mu);margin-bottom:1.3rem;line-height:1.6}
+
+/* ADMIN */
+#s-admin{background:var(--bg);min-height:100vh}
+.a-hdr{background:var(--bg2);border-bottom:1px solid var(--bd2);padding:0 1.3rem;display:flex;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap;gap:10px;padding-top:8px;padding-bottom:8px}
+.a-brand{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--w)}
+.a-sub{font-size:9px;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;margin-top:1px}
+.a-body{max-width:960px;margin:0 auto;padding:1.5rem 1.2rem}
+.a-panel{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.a-ph{padding:1rem 1.3rem;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.a-pt{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--w)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:1.3rem}
+.stat{background:var(--bg3);border:1px solid var(--bd);border-radius:8px;padding:13px;text-align:center}
+.stat-v{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gl)}
+.stat-l{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.reg-table{width:100%;border-collapse:collapse;font-size:12px}
+.reg-table th{padding:9px 11px;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);border-bottom:1px solid var(--bd2);font-weight:400;text-align:left}
+.reg-table td{padding:11px 11px;border-bottom:1px solid var(--bd);color:var(--w);vertical-align:top}
+.reg-table tr:last-child td{border-bottom:none}
+.reg-table tr:hover td{background:var(--bg3)}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;background:rgba(201,168,76,.1);color:var(--gl);border:1px solid rgba(201,168,76,.18)}
+.empty-td{text-align:center;padding:2.5rem!important;color:var(--mu)!important}
+.pw-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 56px);padding:2rem}
+.pw-box{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;padding:2.2rem;width:100%;max-width:350px}
+.pw-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;color:var(--gl);margin-bottom:1.3rem}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+
+@media(max-width:500px){
+  .grid2{grid-template-columns:1fr}
+  .hor-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ CATÁLOGO PÚBLICO ══ -->
+<div id="s-cat" class="screen on">
+  <div class="stars" id="stars"></div>
+
+  <nav class="top-nav">
+    <div><span class="nav-dot"></span><span class="nav-brand">Mes Que Net Studio</span></div>
+    <div class="nav-right">
+      <button class="nav-btn" onclick="document.getElementById('cat-content').scrollIntoView({behavior:'smooth'})">Servicios</button>
+      <button class="nav-btn" onclick="showAdmin()">Gerente</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-diamond"></div>
+    <h1 class="hero-name">Mes Que Net Studio</h1>
+    <p class="hero-sub">Cullera · Valencia · Detailing Premium</p>
+    <div class="hero-sep"></div>
+    <p class="hero-tagline">Lavadero de coches premium en el corazón de Cullera</p>
+    <div class="hero-cta">
+      <a class="btn-wa" href="#" onclick="goForm(event)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Solicitar cita por WhatsApp
+      </a>
+      <button class="btn-scroll" onclick="document.getElementById('cat-content').scrollIntoView({behavior:'smooth'})">Ver todos los servicios ↓</button>
+    </div>
+    <p class="hero-hrs">Lun–Vie 9:00–14:00 · 16:00–20:00<br>Sábado 9:00–14:00 · Domingo cerrado</p>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <div class="catalog" id="cat-content">
+
+    <!-- Lavado vehículos -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Lavado por tipo de vehículo</h2></div>
+      <table class="vtable">
+        <thead><tr><th>Vehículo</th><th>Solo interior</th><th>Int. + exterior</th></tr></thead>
+        <tbody>
+          <tr><td>Turismo / Berlina (Sedan)</td><td class="p">20 €</td><td class="p">26 €</td></tr>
+          <tr><td>SUV / Crossover</td><td class="p">20 €</td><td class="p">28 €</td></tr>
+          <tr><td>Todoterreno 4x4</td><td class="p">20 €</td><td class="p">30 €</td></tr>
+          <tr><td>Furgoneta de Trabajo</td><td class="p">—</td><td class="p">35 €</td></tr>
+          <tr><td>Furgoneta Grande</td><td class="p">—</td><td class="p">40 €</td></tr>
+          <tr><td>Furgoneta Industrial (XL)</td><td class="p">—</td><td class="p">45 €</td></tr>
+        </tbody>
+      </table>
+      <div class="suplemento">⚠ Suplemento de <strong>+15 €</strong> por suciedad extrema o acumulación máxima de pelos.<small>A valorar por el equipo en la recepción del vehículo.</small></div>
+    </div>
+
+    <!-- Motos -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Motocicletas</h2></div>
+      <div class="service-list">
+        <div class="srv"><span class="srv-name">Moto Estándar</span><span class="srv-price">20 €</span></div>
+        <div class="srv"><span class="srv-name">Moto Grande (custom / touring)</span><span class="srv-price">40 €</span></div>
+      </div>
+    </div>
+
+    <!-- Túnel -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Túnel de lavado de última generación</h2></div>
+      <div class="service-list">
+        <div class="srv"><span class="srv-name">Programa Básico</span><span class="srv-price">5 €</span></div>
+        <div class="srv"><span class="srv-name">Programa Estándar</span><span class="srv-price">6 €</span></div>
+        <div class="srv"><span class="srv-name">Programa Premium</span><span class="srv-price">8 €</span></div>
+      </div>
+    </div>
+
+    <!-- Cabinas -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Cabinas de lavado a pistola</h2></div>
+      <div class="service-list">
+        <div class="srv"><span class="srv-name">Jabones especiales — Básico</span><span class="srv-price">1 €</span></div>
+        <div class="srv"><span class="srv-name">Jabones especiales — Completo</span><span class="srv-price">2 €</span></div>
+        <div class="srv"><span class="srv-name">Pago con tarjeta <span class="nbadge">NOVEDAD · 24H</span></span><span class="srv-price" style="color:var(--gl)">Disponible</span></div>
+        <div class="srv"><span class="srv-name">Aspirado interior</span><span class="srv-price">1 €</span></div>
+      </div>
+    </div>
+
+    <!-- Motor -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Limpieza de motor</h2></div>
+      <div class="service-list">
+        <div class="srv"><span class="srv-name">Limpieza de motor completa</span><span class="srv-price">30 €</span></div>
+      </div>
+    </div>
+
+    <!-- Limpieza interior -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Limpieza interior premium</h2></div>
+      <div class="service-list">
+        <div class="srv"><span class="srv-name">Limpieza premium interior completo</span><span class="srv-price">150 €</span></div>
+        <div class="srv"><span class="srv-name">Limpieza de asientos (juego completo)</span><span class="srv-price">105 €</span></div>
+        <div class="srv"><span class="srv-name">Asiento individual</span><span class="srv-price">13 €</span></div>
+        <div class="srv"><span class="srv-name">Asiento completo (asiento + respaldo + reposacabezas)</span><span class="srv-price">30 €</span></div>
+      </div>
+    </div>
+
+    <!-- Pulido -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Pulido & encerado</h2></div>
+      <div class="service-list">
+        <div class="srv"><span class="srv-name">Pulido de faros (por par)</span><span class="srv-price">desde 45 €</span></div>
+        <div class="srv"><span class="srv-name">Encerado de carrocería</span><span class="srv-price">35 €</span></div>
+      </div>
+    </div>
+
+    <!-- Tapizado -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Tapizado de techo y puertas</h2></div>
+      <div class="service-list">
+        <div class="srv"><span class="srv-name">Tapizado techo — Tela Básica</span><span class="srv-price">130 €</span></div>
+        <div class="srv"><span class="srv-name">Tapizado techo — Tela Mix (semipremium)</span><span class="srv-price">175 €</span></div>
+        <div class="srv"><span class="srv-name">Tapizado techo — Tela Premium</span><span class="srv-price">280 €</span></div>
+        <div class="srv"><span class="srv-name">Tapizado puerta — por unidad</span><span class="srv-price">55 €</span></div>
+      </div>
+    </div>
+
+    <!-- Starlight -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Iluminación decorativa de techo</h2></div>
+      <div class="starlight-box">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gl);margin-bottom:5px">✦ Techo Lluvia de Estrellas <em style="font-size:14px">(Starlight)</em></div>
+            <div class="starlight-desc">Fibra óptica LED · Instalación artesanal · Totalmente personalizable</div>
+          </div>
+          <div class="starlight-price">desde 400 €</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horario -->
+    <div class="section-block">
+      <div class="sec-header"><div class="sec-diamond"></div><h2 class="sec-title">Horario de apertura</h2></div>
+      <div class="hor-grid">
+        <div class="hor-card"><div class="hor-day">Lunes – Viernes</div><div class="hor-time">9:00 – 14:00<br>16:00 – 20:00</div></div>
+        <div class="hor-card"><div class="hor-day">Sábado</div><div class="hor-time">9:00 – 14:00</div></div>
+        <div class="hor-card" style="grid-column:1/-1"><div class="hor-day">Domingo</div><div class="hor-time" style="color:var(--mu)">Cerrado</div></div>
+      </div>
+      <p style="font-size:11px;color:var(--mu);margin-top:12px;text-align:center;font-style:italic">Precios orientativos · Pueden variar según estado del vehículo · IVA no incluido</p>
+    </div>
+
+    <!-- CTA final -->
+    <div style="text-align:center;padding:1.5rem 0 3rem">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--mu);font-style:italic;margin-bottom:1.2rem">¿Listo para dejar tu coche como nuevo?</p>
+      <a class="btn-wa" href="#" onclick="goForm(event)" style="max-width:300px;margin:0 auto;display:flex">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Solicitar cita — WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky WA -->
+  <div class="sticky-wa">
+    <a href="#" onclick="goForm(event)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Solicitar cita — WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- MODAL SOLICITUD -->
+<!-- FORMULARIO PANTALLA COMPLETA -->
+<div id="s-form" class="screen">
+  <nav class="top-nav">
+    <div><span class="nav-dot"></span><span class="nav-brand">Solicitar cita</span></div>
+    <button class="nav-btn" onclick="go('cat')">← Volver</button>
+  </nav>
+  <div style="max-width:500px;margin:0 auto;padding:80px 1.2rem 3rem">
+    <div style="text-align:center;margin-bottom:2rem">
+      <div style="width:8px;height:8px;background:var(--gold);transform:rotate(45deg);margin:0 auto 1rem"></div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:var(--gl)">Solicitar cita</h2>
+      <p style="font-size:13px;color:var(--mu);margin-top:6px;line-height:1.6">Rellena el formulario y te contactaremos por WhatsApp para confirmar fecha y hora.</p>
+    </div>
+    <div class="ff"><label class="fl">Nombre y apellidos *</label><input class="fi" id="r-nombre" placeholder="Tu nombre completo" autocomplete="name"></div>
+    <div class="grid2">
+      <div class="ff"><label class="fl">Teléfono *</label><input class="fi" id="r-tel" type="tel" placeholder="+34 6XX XXX XXX" autocomplete="tel"></div>
+      <div class="ff"><label class="fl">Email</label><input class="fi" id="r-email" type="email" placeholder="tu@email.com" autocomplete="email"></div>
+    </div>
+    <div class="ff"><label class="fl">Servicio de interés</label>
+      <select class="fi" id="r-srv">
+        <option value="">— Selecciona un servicio —</option>
+        <optgroup label="Lavado vehículos">
+          <option>Lavado interior — Turismo/Berlina</option>
+          <option>Lavado int+ext — Turismo/Berlina</option>
+          <option>Lavado interior — SUV/Crossover</option>
+          <option>Lavado int+ext — SUV/Crossover</option>
+          <option>Lavado interior — Todoterreno</option>
+          <option>Lavado int+ext — Todoterreno</option>
+          <option>Furgoneta de Trabajo</option>
+          <option>Furgoneta Grande</option>
+          <option>Furgoneta Industrial XL</option>
+        </optgroup>
+        <optgroup label="Motos">
+          <option>Moto Estándar</option>
+          <option>Moto Grande</option>
+        </optgroup>
+        <optgroup label="Túnel & Cabinas">
+          <option>Túnel de lavado</option>
+          <option>Cabina lavado a pistola</option>
+        </optgroup>
+        <optgroup label="Detailing">
+          <option>Limpieza de motor</option>
+          <option>Limpieza premium interior</option>
+          <option>Limpieza de asientos</option>
+          <option>Pulido de faros</option>
+          <option>Encerado de carrocería</option>
+        </optgroup>
+        <optgroup label="Tapizado & Acabados">
+          <option>Tapizado de techo</option>
+          <option>Tapizado de puertas</option>
+          <option>Techo Lluvia de Estrellas</option>
+        </optgroup>
+        <option>Otro / Consulta general</option>
+      </select>
+    </div>
+    <div class="ff"><label class="fl">Notas adicionales</label><textarea class="fi" id="r-notas" rows="3" placeholder="Tipo de vehículo, matrícula, disponibilidad horaria..."></textarea></div>
+    <div id="r-err" style="font-size:12px;color:#e57368;margin-bottom:10px;display:none">Por favor introduce tu nombre y teléfono.</div>
+    <a id="wa-link" href="#" style="display:flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;border-radius:50px;padding:16px 24px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;text-align:center;box-shadow:0 4px 24px rgba(37,211,102,.3);margin-top:4px" onclick="return prepareWA(this)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar solicitud por WhatsApp
+    </a>
+    <p style="font-size:11px;color:var(--mu);text-align:center;margin-top:10px">* Campos obligatorios · Te responderemos para confirmar tu cita</p>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="s-admin" class="screen">
+  <!-- LOGIN -->
+  <nav class="top-nav">
+    <div><span class="nav-dot"></span><span class="nav-brand">Mes Que Net Studio</span></div>
+    <button class="nav-btn" onclick="go('cat')">← Volver al catálogo</button>
+  </nav>
+
+  <div id="a-login" class="pw-wrap" style="padding-top:54px">
+    <div class="pw-box">
+      <div class="pw-title">Acceso Gerente</div>
+      <div class="ff"><label class="fl">Contraseña</label>
+        <input class="fi" type="password" id="a-pw" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div id="a-err" style="font-size:11px;color:#e57368;margin-bottom:10px;display:none">Contraseña incorrecta. Inténtalo de nuevo.</div>
+      <button class="bp" onclick="doLogin()">Entrar</button>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="a-panel" style="display:none;padding-top:54px">
+    <div class="a-hdr">
+      <div><div class="a-brand">Panel de gestión</div><div class="a-sub">Mes Que Net Studio · Cullera</div></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="date" id="a-fdate" class="fi" style="width:145px" onchange="renderAdmin()">
+        <button class="bdl" onclick="dlPDF()">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 1v9M5 7l3 3 3-3M2 12v1a1 1 0 001 1h10a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          PDF
+        </button>
+        <button class="bs" onclick="adminLogout()" style="padding:7px 14px;font-size:11px">Salir</button>
+      </div>
+    </div>
+    <div class="a-body">
+      <div class="stats">
+        <div class="stat"><div class="stat-v" id="s-hoy">0</div><div class="stat-l">Hoy</div></div>
+        <div class="stat"><div class="stat-v" id="s-sem">0</div><div class="stat-l">Esta semana</div></div>
+        <div class="stat"><div class="stat-v" id="s-tot">0</div><div class="stat-l">Total</div></div>
+      </div>
+      <div class="a-panel">
+        <div class="a-ph">
+          <span class="a-pt">Registro de solicitudes</span>
+          <span style="font-size:11px;color:var(--mu)" id="a-lbl"></span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="reg-table">
+            <thead><tr><th>Fecha</th><th>Hora</th><th>Nombre</th><th>Teléfono</th><th>Email</th><th>Servicio</th><th>Notas</th></tr></thead>
+            <tbody id="a-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── CONFIG ─────────────────────────────────────────────
+const PASS    = 'Mesquenet30';
+const WA_TEST = '34665331106';
+const WA_REAL = '34610212415';
+const WA_NUM  = WA_TEST; // cambia a WA_REAL cuando termines pruebas
+
+// ── SUPABASE ───────────────────────────────────────────
+const SB_URL = 'https://xrggvbmbskwvrymozhsb.supabase.co';
+const SB_KEY = 'sb_publishable_ZVycOYrT9dIY3IE8_dkkpw_YMzB2kTy';
+let requests = [];
+
+async function loadLocal(){
+  try{
+    const res = await fetch(SB_URL+'/rest/v1/solicitudes?order=created_at.desc&limit=500',{
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+    });
+    requests = res.ok ? await res.json() : [];
+  }catch(e){ requests=[]; }
+}
+
+async function saveToSupabase(entry){
+  try{
+    await fetch(SB_URL+'/rest/v1/solicitudes',{
+      method:'POST',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify(entry)
+    });
+  }catch(e){}
+}
+
+// ── STARS ──────────────────────────────────────────────
+function initStars(){
+  const c = document.getElementById('stars');
+  for(let i = 0; i < 60; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2 + 0.4;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${2+Math.random()*4}s;--delay:-${Math.random()*5}s;opacity:${Math.random()*.35+.08}`;
+    c.appendChild(s);
+  }
+}
+
+// ── NAVIGATION ─────────────────────────────────────────
+function go(s){
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('on'));
+  document.getElementById('s-' + s).classList.add('on');
+}
+
+function showAdmin(){
+  go('admin');
+  document.getElementById('a-login').style.display = 'flex';
+  document.getElementById('a-panel').style.display = 'none';
+  document.getElementById('a-pw').value = '';
+  document.getElementById('a-err').style.display = 'none';
+}
+
+// ── MODAL ──────────────────────────────────────────────
+function goForm(e){ if(e) e.preventDefault(); window.scrollTo(0,0); go('form'); }
+
+function submitRequest(){
+  const nombre = document.getElementById('r-nombre').value.trim();
+  const tel    = document.getElementById('r-tel').value.trim();
+  const email  = document.getElementById('r-email').value.trim();
+  const srv    = document.getElementById('r-srv').value;
+  const notas  = document.getElementById('r-notas').value.trim();
+
+  if(!nombre || !tel){
+    document.getElementById('r-err').style.display = 'block';
+    return;
+  }
+  document.getElementById('r-err').style.display = 'none';
+
+  // Guardar en Supabase
+  const entry = {
+    fecha : new Date().toLocaleDateString('es-ES'),
+    hora  : new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}),
+    nombre, tel, email,
+    servicio : srv || 'No especificado',
+    notas
+  };
+  requests.push({...entry, id: Date.now().toString()});
+  await saveToSupabase(entry);
+
+  // Construir mensaje WhatsApp
+  let msg = 'Hola, me interesa solicitar una cita en Mes Que Net Studio Cullera.\n\n';
+  msg += `👤 *Nombre:* ${nombre}\n`;
+  msg += `📞 *Teléfono:* ${tel}\n`;
+  if(email) msg += `📧 *Email:* ${email}\n`;
+  if(srv)   msg += `🔧 *Servicio:* ${srv}\n`;
+  if(notas) msg += `📝 *Notas:* ${notas}\n`;
+  msg += '\n¿Podéis indicarme disponibilidad? ¡Gracias!';
+
+  closeModal();
+  window.open('https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg), '_blank');
+
+  // Limpiar form
+  ['r-nombre','r-tel','r-email','r-notas'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('r-srv').selectedIndex = 0;
+}
+
+// ── ADMIN ──────────────────────────────────────────────
+function doLogin(){
+  const val = document.getElementById('a-pw').value;
+  if(val === PASS){
+    document.getElementById('a-err').style.display = 'none';
+    document.getElementById('a-login').style.display = 'none';
+    document.getElementById('a-panel').style.display = 'block';
+    renderAdmin().catch(()=>{});
+  } else {
+    document.getElementById('a-err').style.display = 'block';
+    document.getElementById('a-pw').select();
+  }
+}
+
+function adminLogout(){
+  go('cat');
+}
+
+async function renderAdmin(){
+  await loadLocal(); // recarga siempre datos frescos
+  const fd = document.getElementById('a-fdate').value;
+  let list = [...requests].sort((a,b) => (b.created_at||b.id||'').localeCompare(a.created_at||a.id||''));
+  if(fd){
+    const fdFmt = new Date(fd + 'T12:00:00').toLocaleDateString('es-ES');
+    list = list.filter(r => r.fecha === fdFmt);
+  }
+
+  document.getElementById('a-lbl').textContent = list.length + ' resultado' + (list.length !== 1 ? 's' : '');
+
+  // Stats
+  const today = new Date().toLocaleDateString('es-ES');
+  const now   = new Date(); now.setHours(0,0,0,0);
+  const wS    = new Date(now); wS.setDate(now.getDate() - now.getDay() + 1);
+
+  document.getElementById('s-hoy').textContent = requests.filter(r => r.fecha === today).length;
+  document.getElementById('s-sem').textContent = requests.filter(r => {
+    const[d,m,y] = r.fecha.split('/');
+    const dt = new Date(y, m-1, d); dt.setHours(0,0,0,0);
+    return dt >= wS && dt <= now;
+  }).length;
+  document.getElementById('s-tot').textContent = requests.length;
+
+  const tbody = document.getElementById('a-tbody');
+  if(!list.length){
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-td">Sin solicitudes${fd ? ' para esta fecha' : ' aún'}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(r => `<tr>
+    <td style="white-space:nowrap;color:var(--mu)">${r.fecha}</td>
+    <td style="color:var(--mu)">${r.hora || ''}</td>
+    <td><strong>${r.nombre}</strong></td>
+    <td><a href="tel:${r.tel}" style="color:var(--gold);text-decoration:none">${r.tel}</a></td>
+    <td style="color:var(--mu);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.email || '—'}</td>
+    <td><span class="badge">${r.servicio}</span></td>
+    <td style="color:var(--mu);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.notas || '—'}</td>
+  </tr>`).join('');
+}
+
+function dlPDF(){
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF({unit:'mm', format:'a4'});
+  const W = 210, M = 14; let y = 12;
+  const fd = document.getElementById('a-fdate').value;
+  let bks = [...requests].sort((a,b) => b.id.localeCompare(a.id));
+  if(fd){ const f = new Date(fd+'T12:00:00').toLocaleDateString('es-ES'); bks = bks.filter(r => r.fecha === f); }
+
+  doc.setFillColor(10,10,10); doc.rect(0,0,W,40,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(201,168,76);
+  doc.text('MES QUE NET STUDIO', M, y+9);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(136,136,128);
+  doc.text('CULLERA  ·  REGISTRO DE SOLICITUDES WHATSAPP', M, y+16);
+  doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(232,201,122);
+  doc.text('REGISTRO DE SOLICITUDES DE CITA', M, y+25);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(136,136,128);
+  doc.text(`Total: ${bks.length} solicitud${bks.length!==1?'es':''} · Generado el ${new Date().toLocaleDateString('es-ES')}`, M, y+32);
+  doc.setDrawColor(201,168,76); doc.setLineWidth(.3); doc.line(M, 42, W-M, 42);
+  y = 52;
+
+  if(!bks.length){
+    doc.setFont('helvetica','italic'); doc.setFontSize(11); doc.setTextColor(136,136,128);
+    doc.text('Sin solicitudes registradas.', M, y);
+  } else {
+    doc.setFillColor(28,28,28); doc.rect(M, y-5, W-2*M, 10, 'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(136,136,128);
+    const cols = ['FECHA','HORA','NOMBRE Y APELLIDOS','TELÉFONO','EMAIL','SERVICIO'];
+    const xs   = [M+1, M+17, M+32, M+80, M+106, M+134];
+    cols.forEach((c,i) => doc.text(c, xs[i], y));
+    y += 8;
+
+    bks.forEach((r,i) => {
+      if(y > 270){ doc.addPage(); y = 15; }
+      if(i%2===1){ doc.setFillColor(20,20,20); doc.rect(M, y-4, W-2*M, 9, 'F'); }
+      doc.setFont('helvetica','normal'); doc.setFontSize(8);
+      doc.setTextColor(136,136,128); doc.text(r.fecha, xs[0], y);
+      doc.text(r.hora||'', xs[1], y);
+      doc.setFont('helvetica','bold'); doc.setTextColor(240,237,230);
+      doc.text(r.nombre.slice(0,24), xs[2], y);
+      doc.setFont('helvetica','normal');
+      doc.setTextColor(201,168,76); doc.text((r.tel||'').slice(0,16), xs[3], y);
+      doc.setTextColor(136,136,128);
+      doc.text((r.email||'').slice(0,18), xs[4], y);
+      doc.text(r.servicio.slice(0,28), xs[5], y);
+      if(r.notas){ doc.setFont('helvetica','italic'); doc.setFontSize(7); doc.setTextColor(102,102,96); doc.text(`Nota: ${r.notas}`.slice(0,75), xs[2], y+5); y += 5; }
+      y += 9;
+      doc.setDrawColor(35,35,35); doc.setLineWidth(.1); doc.line(M, y-2, W-M, y-2);
+    });
+  }
+
+  doc.setFillColor(10,10,10); doc.rect(0,282,W,15,'F');
+  doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(102,102,96);
+  doc.text(`Mes Que Net Studio · Cullera · ${new Date().toLocaleDateString('es-ES')}`, W/2, 290, {align:'center'});
+  doc.save(`Solicitudes_MesQueNetStudio_${new Date().toISOString().slice(0,10)}.pdf`);
+}
+
+// ── INIT ───────────────────────────────────────────────
+initStars();
+go('cat');
+</script>
+</body>
+</html>
